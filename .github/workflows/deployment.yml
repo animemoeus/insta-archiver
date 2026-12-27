@@ -59,18 +59,28 @@ jobs:
   deploy:
     needs: build-and-push
     runs-on: ubuntu-latest
+    permissions: {}
 
     steps:
+      - name: Connect to Tailscale
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+          ping: ${{ secrets.SSH_HOST }}
+
       - name: Pull images and restart containers
-        uses: appleboy/ssh-action@master
+        uses: appleboy/ssh-action@v1
         with:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USERNAME }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          password: ${{ secrets.SSH_PASSWORD }}
           port: 22
           command_timeout: 1337m
-          script_stop: true
           script: |
+            set -e
+            [ -n "${{ secrets.REPOSITORY_LOCATION }}" ]
             cd ${{ secrets.REPOSITORY_LOCATION }}
             git pull origin main --force
             docker compose -f docker-compose.ghcr.yml pull
