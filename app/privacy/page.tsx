@@ -18,7 +18,7 @@ export default function PrivacyPage() {
         Privacy Policy
       </h1>
       <p className="mt-2 text-sm text-muted-foreground">
-        Last updated: November 2026
+        Last updated: December 2026
       </p>
       <p className="mt-4 text-base leading-7 text-muted-foreground">
         This Privacy Policy explains what information Instarchiver collects, how
@@ -109,8 +109,10 @@ export default function PrivacyPage() {
               G-6CJW2BM9NS
             </code>
             ) to understand aggregate traffic patterns, page performance, and
-            how visitors use the site. Analytics storage honors your consent
-            selection via Google Consent Mode.
+            how visitors use the site. Analytics storage is enabled by default
+            and honors your preference via Google Consent Mode. You can turn
+            analytics cookies off at any time from the &ldquo;Cookie
+            preferences&rdquo; button in the site footer.
           </p>
         </section>
 
