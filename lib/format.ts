@@ -1,4 +1,8 @@
-import type { InstagramUser, Post, Story } from "@/lib/api/types";
+import type {
+  InstagramUserCompact,
+  PostListItem,
+  Story,
+} from "@/lib/api/types";
 
 const compactNumber = new Intl.NumberFormat("en-US", {
   notation: "compact",
@@ -82,13 +86,17 @@ export function truncate(text: string, max: number): string {
   return text.length > max ? `${text.slice(0, max).trimEnd()}…` : text;
 }
 
-export function formatPostTitle(post: Post): string {
+export function formatPostTitle(
+  post: Pick<PostListItem, "caption" | "user">
+): string {
   const caption = post.caption?.trim();
   if (!caption) return `Post by @${post.user.username}`;
   return `${truncate(caption, 60)} — @${post.user.username}`;
 }
 
-export function formatUserTitle(user: InstagramUser): string {
+export function formatUserTitle(
+  user: Pick<InstagramUserCompact, "full_name" | "username">
+): string {
   const name = user.full_name?.trim();
   return name ? `${name} (@${user.username})` : `@${user.username}`;
 }

@@ -13,7 +13,7 @@ import {
   DEFAULT_POST_ORDERING,
   PostSortSelect,
 } from "@/components/posts/post-sort-select";
-import type { Post } from "@/lib/api/types";
+import type { PostListItem } from "@/lib/api/types";
 
 export function PostsPageContent() {
   const { value: search, debouncedValue: debouncedSearch, setValue: setSearch } =
@@ -40,9 +40,9 @@ export function PostsPageContent() {
   const isSearching = trimmedSearch.length > 0;
   const scrollKey = `/posts?q=${trimmedSearch}&ordering=${ordering}`;
 
-  const getKey = useCallback((post: Post) => post.id, []);
+  const getKey = useCallback((post: PostListItem) => post.id, []);
   const renderItem = useCallback(
-    (post: Post) => (
+    (post: PostListItem) => (
       <PostCard post={post} aspectRatio={getPostAspectRatio(post)} />
     ),
     []

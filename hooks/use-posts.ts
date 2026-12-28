@@ -1,7 +1,5 @@
-import { useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { getPost, getPosts, getSimilarPosts } from "@/lib/api/posts";
-import type { Post } from "@/lib/api/types";
-import { findCachedItem } from "@/lib/cached-item";
 import { queryKeys } from "@/lib/query-keys";
 
 const INFINITE_LIST_STALE_TIME = 5 * 60_000;
@@ -29,17 +27,17 @@ export function useRecentPosts() {
   return useQuery({
     queryKey: queryKeys.posts.recent(),
     queryFn: () => getPosts(undefined, undefined, undefined, RECENT_HOME_LIMIT),
+    staleTime: INFINITE_LIST_STALE_TIME,
+    refetchOnWindowFocus: false,
   });
 }
 
 export function usePost(id: string) {
-  const queryClient = useQueryClient();
-
   return useQuery({
     queryKey: queryKeys.posts.detail(id),
     queryFn: () => getPost(id),
-    placeholderData: () =>
-      findCachedItem<Post>(queryClient, "posts", (p) => p.id === id),
+    staleTime: INFINITE_LIST_STALE_TIME,
+    refetchOnWindowFocus: false,
   });
 }
 
