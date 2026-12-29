@@ -49,37 +49,56 @@ export interface InstagramUserHistory
   history_type: HistoryType;
 }
 
-export type PostVariant = "normal" | "carousel" | "video";
-
-export interface PostMedia {
-  id: string;
-  thumbnail_url: string | null;
-  blur_data_url: string | null;
-  media_url: string | null;
-  thumbnail: string | null;
-  media: string | null;
-  width: number | null;
-  height: number | null;
-  created_at: string;
-  updated_at: string;
+export interface InstagramUserCompact {
+  uuid: string;
+  username: string;
+  full_name: string;
+  profile_picture: string | null;
+  is_verified: boolean;
+  is_private: boolean;
 }
 
-export interface Post {
+export type PostVariant = "normal" | "carousel" | "video";
+
+export interface PostListUser {
+  username: string;
+}
+
+export interface PostListMedia {
+  media: string | null;
+}
+
+export interface PostListItem {
   id: string;
   variant: PostVariant;
-  thumbnail_url: string | null;
   thumbnail: string | null;
   blur_data_url: string | null;
   width: number | null;
   height: number | null;
   caption: string | null;
-  media_count?: number;
-  is_flagged: boolean;
+  updated_at: string;
+  media: PostListMedia[];
+  user: PostListUser;
+}
+
+export interface PostMedia {
+  id: string;
+  media: string | null;
+  thumbnail: string | null;
+  blur_data_url: string | null;
+}
+
+export interface Post {
+  id: string;
+  variant: PostVariant;
+  thumbnail: string | null;
+  blur_data_url: string | null;
+  caption: string | null;
   post_created_at: string;
   created_at: string;
   updated_at: string;
   media: PostMedia[];
-  user: InstagramUser;
+  user: InstagramUserCompact;
 }
 
 export interface CreateInstagramUserPayload {

@@ -13,7 +13,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { ErrorState } from "@/components/ui/error-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { MediaImage } from "@/components/media/media-image";
-import type { Post } from "@/lib/api/types";
+import type { PostListItem } from "@/lib/api/types";
 import { formatDate } from "@/lib/format";
 
 const HERO_FRAME =
@@ -24,7 +24,11 @@ const HERO_SIZES = "(min-width: 1024px) 40vw, 100vw";
  * `post` is the grid item the visitor tapped, when it is still cached. Showing
  * its thumbnail here gives the tile a target to morph into while the page loads.
  */
-export function PostDetailSkeleton({ post }: { post?: Post }) {
+export function PostDetailSkeleton({
+  post,
+}: {
+  post?: Pick<PostListItem, "id" | "thumbnail" | "blur_data_url">;
+}) {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <div className="mx-auto max-w-4xl">
@@ -110,7 +114,7 @@ export function PostDetailContent({ id }: { id: string }) {
     );
   }
 
-  const itemCount = post.media.length || post.media_count || 1;
+  const itemCount = post.media.length || 1;
   const mediaTypeLabel =
     post.variant === "carousel"
       ? `Carousel of ${itemCount} items`

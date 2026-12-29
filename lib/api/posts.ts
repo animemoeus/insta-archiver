@@ -1,5 +1,5 @@
 import { buildApiUrl, fetchJson } from "./client";
-import type { Paginated, Post } from "./types";
+import type { Paginated, Post, PostListItem } from "./types";
 
 export function getPosts(
   cursorUrl?: string | null,
@@ -16,16 +16,18 @@ export function getPosts(
       search: search || undefined,
       ordering: ordering || undefined,
     });
-  return fetchJson<Paginated<Post>>(url);
+  return fetchJson<Paginated<PostListItem>>(url, { auth: false });
 }
 
 export function getPost(id: string) {
-  return fetchJson<Post>(buildApiUrl(`/instagram/posts/${id}/`));
+  return fetchJson<Post>(buildApiUrl(`/instagram/posts/${id}/`), {
+    auth: false,
+  });
 }
 
 export function getSimilarPosts(postId: string, cursorUrl?: string | null) {
   const url =
     cursorUrl ??
     buildApiUrl(`/instagram/posts/${postId}/similar/`, { page_size: "24" });
-  return fetchJson<Paginated<Post>>(url);
+  return fetchJson<Paginated<PostListItem>>(url, { auth: false });
 }

@@ -5,7 +5,7 @@ import { ArrowClockwise, GridFour } from "@phosphor-icons/react";
 import { useSimilarPosts } from "@/hooks/use-posts";
 import { InfiniteGrid } from "@/components/ui/infinite-grid";
 import { COLUMNS_2_3_4_5 } from "@/components/ui/grid-columns";
-import type { Post } from "@/lib/api/types";
+import type { PostListItem } from "@/lib/api/types";
 import { getPostAspectRatio, PostCard } from "./post-card";
 
 export function SimilarPosts({ postId }: { postId: string }) {
@@ -26,9 +26,9 @@ export function SimilarPosts({ postId }: { postId: string }) {
         .filter((post) => post.id !== postId) ?? [],
     [data?.pages, postId]
   );
-  const getKey = useCallback((post: Post) => post.id, []);
+  const getKey = useCallback((post: PostListItem) => post.id, []);
   const renderItem = useCallback(
-    (post: Post) => (
+    (post: PostListItem) => (
       <PostCard post={post} aspectRatio={getPostAspectRatio(post)} />
     ),
     []
