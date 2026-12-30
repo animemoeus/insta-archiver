@@ -3,7 +3,7 @@ export interface ConsentPreferences {
 }
 
 export const DEFAULT_CONSENT: ConsentPreferences = {
-  analytics: false,
+  analytics: true,
 };
 
 export const CONSENT_STORAGE_KEY = "instarchiver.consent";

@@ -16,7 +16,7 @@ import { StoryCard } from "@/components/stories/story-card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ErrorState } from "@/components/ui/error-state";
 import { CardSkeletonGrid, Skeleton } from "@/components/ui/skeleton";
-import type { Post, Story } from "@/lib/api/types";
+import type { PostListItem, Story } from "@/lib/api/types";
 
 type Tab = "posts" | "stories";
 
@@ -65,9 +65,9 @@ function UserPostsPanel({
     [postsQuery.data?.pages]
   );
 
-  const getPostKey = useCallback((post: Post) => post.id, []);
+  const getPostKey = useCallback((post: PostListItem) => post.id, []);
   const renderPostItem = useCallback(
-    (post: Post) => (
+    (post: PostListItem) => (
       <PostCard post={post} aspectRatio={getPostAspectRatio(post)} />
     ),
     []

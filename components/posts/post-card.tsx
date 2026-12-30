@@ -2,7 +2,7 @@
 
 import { memo, useState, ViewTransition } from "react";
 import { CopySimple, Play } from "@phosphor-icons/react/ssr";
-import type { Post } from "@/lib/api/types";
+import type { PostListItem } from "@/lib/api/types";
 import { isVideoUrl, truncate } from "@/lib/format";
 import { MediaItem } from "@/components/media/media-item";
 import { HoverPrefetchLink } from "@/components/ui/intent-link";
@@ -12,7 +12,9 @@ const FALLBACK_ASPECT_RATIO = 1;
 const MIN_ASPECT_RATIO = 0.5;
 const MAX_ASPECT_RATIO = 2;
 
-export function getPostAspectRatio(post: Post): number {
+export function getPostAspectRatio(
+  post: Pick<PostListItem, "width" | "height">
+): number {
   const { width, height } = post;
   if (!width || !height || width <= 0 || height <= 0) {
     return FALLBACK_ASPECT_RATIO;
@@ -21,7 +23,7 @@ export function getPostAspectRatio(post: Post): number {
 }
 
 interface PostCardProps {
-  post: Post;
+  post: PostListItem;
   /** Width/height ratio for masonry grids; square when omitted. */
   aspectRatio?: number;
 }

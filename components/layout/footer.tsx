@@ -10,8 +10,9 @@ const FOOTER_LINKS = [
   { href: "/contact", label: "Contact" },
 ];
 
-const FOOTER_ITEM_CLASS =
-  "inline-flex min-h-11 items-center rounded-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+const FOOTER_ITEM_BASE_CLASS =
+  "min-h-11 items-center rounded-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+const FOOTER_ITEM_CLASS = `inline-flex ${FOOTER_ITEM_BASE_CLASS}`;
 
 export function Footer() {
   return (
@@ -31,7 +32,7 @@ export function Footer() {
               href={CHROME_EXTENSION_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className={FOOTER_ITEM_CLASS}
+              className={`hidden md:any-pointer-fine:inline-flex ${FOOTER_ITEM_BASE_CLASS}`}
             >
               Chrome Extension
             </a>

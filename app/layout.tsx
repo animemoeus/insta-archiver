@@ -68,8 +68,7 @@ export default function RootLayout({
               ad_storage: 'denied',
               ad_user_data: 'denied',
               ad_personalization: 'denied',
-              analytics_storage: 'denied',
-              wait_for_update: 500
+              analytics_storage: 'granted'
             };
             try {
               var rawConsent = window.localStorage.getItem(${JSON.stringify(CONSENT_STORAGE_KEY)});

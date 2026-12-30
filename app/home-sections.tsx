@@ -7,7 +7,7 @@ import { ArrowRight, GridFour } from "@phosphor-icons/react";
 import { useStatistics } from "@/hooks/use-stats";
 import { useRecentPosts } from "@/hooks/use-posts";
 import { useRecentStories } from "@/hooks/use-stories";
-import type { Post, SiteStatistics } from "@/lib/api/types";
+import type { PostListItem, SiteStatistics } from "@/lib/api/types";
 import { formatCount } from "@/lib/format";
 import { getPostAspectRatio, PostCard } from "@/components/posts/post-card";
 import { InfiniteGrid } from "@/components/ui/infinite-grid";
@@ -20,8 +20,8 @@ import { COLUMNS_2_3_4_5 } from "@/components/ui/grid-columns";
 const RECENT_LIMIT = 20;
 
 const noop = () => {};
-const getPostKey = (post: Post) => post.id;
-const renderMasonryPost = (post: Post) => (
+const getPostKey = (post: PostListItem) => post.id;
+const renderMasonryPost = (post: PostListItem) => (
   <PostCard post={post} aspectRatio={getPostAspectRatio(post)} />
 );
 
