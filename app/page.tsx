@@ -95,9 +95,10 @@ export default async function Home() {
           <HomeSearchForm />
         </div>
 
+        {/* Chrome extensions only work on desktop browsers. */}
         <section
           aria-labelledby="extension-heading"
-          className="mt-10 flex flex-col gap-5 rounded-xl border border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between sm:mt-12 sm:p-8"
+          className="mt-12 hidden items-center justify-between gap-5 rounded-xl border border-border bg-card p-8 md:any-pointer-fine:flex"
         >
           <div className="flex gap-4">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-muted text-accent">
