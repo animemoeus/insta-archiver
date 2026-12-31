@@ -27,7 +27,7 @@ Instagram shows the current state of an account. Instarchiver keeps what Instagr
 
 ## Operating Context
 
-Visitors usually arrive with a username or a shared link and go straight to one profile, story, or post. The home page shows archive totals and the most recently archived stories and posts. Users, Stories and Posts each have their own infinite-scrolling grid with search and sort kept in the URL, so filtered views can be shared. Every profile has a history timeline listing each recorded change as a before and after diff. Post and story pages show similar items, ranked by vector embeddings on the backend.
+Visitors usually arrive with a username or a shared link and go straight to one profile, story, or post. The home page shows archive totals and the most popular stories and posts. Users, Stories and Posts each have their own infinite-scrolling grid with search and sort kept in the URL, so filtered views can be shared. Every profile has a history timeline listing each recorded change as a before and after diff. Post and story pages show similar items, ranked by vector embeddings on the backend.
 
 ## Capabilities and Constraints
 

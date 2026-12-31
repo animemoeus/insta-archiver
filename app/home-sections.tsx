@@ -5,8 +5,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, GridFour } from "@phosphor-icons/react";
 import { useStatistics } from "@/hooks/use-stats";
-import { useRecentPosts } from "@/hooks/use-posts";
-import { useRecentStories } from "@/hooks/use-stories";
+import { usePopularPosts } from "@/hooks/use-posts";
+import { usePopularStories } from "@/hooks/use-stories";
+import { POPULAR_HOME_LIMIT } from "@/lib/query-keys";
 import type { PostListItem, SiteStatistics } from "@/lib/api/types";
 import { formatCount } from "@/lib/format";
 import { getPostAspectRatio, PostCard } from "@/components/posts/post-card";
@@ -16,8 +17,6 @@ import { ErrorState } from "@/components/ui/error-state";
 import { SearchInput } from "@/components/ui/search-input";
 import { CardSkeletonGrid, Skeleton } from "@/components/ui/skeleton";
 import { COLUMNS_2_3_4_5 } from "@/components/ui/grid-columns";
-
-const RECENT_LIMIT = 20;
 
 const noop = () => {};
 const getPostKey = (post: PostListItem) => post.id;
@@ -109,7 +108,7 @@ export function HomeStatsErrorNotice() {
   );
 }
 
-function RecentSection({
+function PopularSection({
   title,
   href,
   isLoading,
@@ -139,7 +138,7 @@ function RecentSection({
           href={href}
           className="flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg px-1 text-sm font-medium text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
-          View all <ArrowRight size={16} aria-hidden="true" />
+          Browse all <ArrowRight size={16} aria-hidden="true" />
         </Link>
       </div>
       {isLoading ? (
@@ -166,42 +165,42 @@ function RecentSection({
   );
 }
 
-export function RecentStories() {
-  const { data, isLoading, isError, refetch } = useRecentStories();
-  const stories = data?.results.slice(0, RECENT_LIMIT) ?? [];
+export function PopularStories() {
+  const { data, isLoading, isError, refetch } = usePopularStories();
+  const stories = data?.results.slice(0, POPULAR_HOME_LIMIT) ?? [];
 
   if (!isLoading && !isError && stories.length === 0) return null;
 
   return (
-    <RecentSection
-      title="Recently archived stories"
+    <PopularSection
+      title="Popular stories"
       href="/stories"
       isLoading={isLoading}
       isError={isError}
-      errorMessage="Couldn't load recently archived stories."
+      errorMessage="Couldn't load popular stories."
       onRetry={() => void refetch()}
       skeletonAspectClass="aspect-[9/16]"
     >
       {stories.map((story) => (
         <StoryCard key={story.story_id} story={story} />
       ))}
-    </RecentSection>
+    </PopularSection>
   );
 }
 
-export function RecentPosts() {
-  const { data, isLoading, isError, refetch } = useRecentPosts();
-  const posts = data?.results.slice(0, RECENT_LIMIT) ?? [];
+export function PopularPosts() {
+  const { data, isLoading, isError, refetch } = usePopularPosts();
+  const posts = data?.results.slice(0, POPULAR_HOME_LIMIT) ?? [];
 
   if (!isLoading && !isError && posts.length === 0) return null;
 
   return (
-    <RecentSection
-      title="Recently archived posts"
+    <PopularSection
+      title="Popular posts"
       href="/posts"
       isLoading={isLoading}
       isError={isError}
-      errorMessage="Couldn't load recently archived posts."
+      errorMessage="Couldn't load popular posts."
       onRetry={() => void refetch()}
       skeletonAspectClass="aspect-square"
       masonry
@@ -221,8 +220,8 @@ export function RecentPosts() {
         columns={COLUMNS_2_3_4_5}
         cardAspectRatio={1}
         getItemAspectRatio={getPostAspectRatio}
-        scrollKey="home:recent-posts"
+        scrollKey="home:popular-posts"
       />
-    </RecentSection>
+    </PopularSection>
   );
 }

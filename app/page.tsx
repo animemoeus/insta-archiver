@@ -17,16 +17,20 @@ import { getPosts } from "@/lib/api/posts";
 import { getStatistics } from "@/lib/api/stats";
 import { getStories } from "@/lib/api/stories";
 import { CHROME_EXTENSION_URL } from "@/lib/extension";
-import { queryKeys } from "@/lib/query-keys";
+import {
+  POPULAR_HOME_LIMIT,
+  POPULAR_ORDERING,
+  queryKeys,
+} from "@/lib/query-keys";
 import {
   HomeSearchForm,
   HomeStatsErrorNotice,
-  RecentPosts,
-  RecentStories,
+  PopularPosts,
+  PopularStories,
   StatCount,
 } from "./home-sections";
 
-export const revalidate = 60;
+export const revalidate = 0;
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -71,12 +75,28 @@ export default async function Home() {
       },
     }),
     queryClient.prefetchQuery({
-      queryKey: queryKeys.stories.recent(),
-      queryFn: () => getStories(undefined, undefined, undefined, 20),
+      queryKey: queryKeys.stories.popular(),
+      queryFn: () =>
+        getStories(
+          undefined,
+          undefined,
+          undefined,
+          POPULAR_HOME_LIMIT,
+          POPULAR_ORDERING,
+          { next: { revalidate: 300 } }
+        ),
     }),
     queryClient.prefetchQuery({
-      queryKey: queryKeys.posts.recent(),
-      queryFn: () => getPosts(undefined, undefined, undefined, 20),
+      queryKey: queryKeys.posts.popular(),
+      queryFn: () =>
+        getPosts(
+          undefined,
+          undefined,
+          undefined,
+          POPULAR_HOME_LIMIT,
+          POPULAR_ORDERING,
+          { next: { revalidate: 300 } }
+        ),
     }),
   ]);
 
@@ -89,8 +109,8 @@ export default async function Home() {
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-muted-foreground">
             Instarchiver keeps a searchable record of archived Instagram users,
-            their stories, and their posts. Look up a profile or explore recent
-            additions below.
+            their stories, and their posts. Look up a profile or browse popular
+            stories and posts below.
           </p>
           <HomeSearchForm />
         </div>
@@ -129,7 +149,7 @@ export default async function Home() {
           </a>
         </section>
 
-        {/* Phones >= 360px get three compact tiles so recent media starts above the fold. */}
+        {/* Phones >= 360px get three compact tiles so popular media starts above the fold. */}
         <div className="mt-10 grid grid-cols-1 gap-3 min-[360px]:grid-cols-3 sm:mt-12 sm:gap-4">
           {SECTIONS.map(({ href, label, description, icon: Icon, statKey }) => (
             <Link
@@ -161,8 +181,8 @@ export default async function Home() {
         </div>
         <HomeStatsErrorNotice />
 
-        <RecentStories />
-        <RecentPosts />
+        <PopularStories />
+        <PopularPosts />
 
         <section
           aria-label="About the archive"

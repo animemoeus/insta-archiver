@@ -2,7 +2,7 @@ import type { QueryClient } from "@tanstack/react-query";
 
 /**
  * Finds an item already sitting in any cached query under `root` (detail,
- * recent, infinite list or similar). Loading states use it to show the
+ * popular, infinite list or similar). Loading states use it to show the
  * thumbnail the visitor just tapped, so the grid tile can morph into it.
  */
 export function findCachedItem<T>(

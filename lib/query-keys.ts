@@ -1,3 +1,6 @@
+export const POPULAR_HOME_LIMIT = 20;
+export const POPULAR_ORDERING = "-view_count";
+
 export const queryKeys = {
   stats: ["stats"] as const,
   auth: {
@@ -19,14 +22,14 @@ export const queryKeys = {
         search?.trim() || null,
         ordering || null,
       ] as const,
-    recent: () => ["posts", "recent"] as const,
+    popular: () => ["posts", "popular"] as const,
     detail: (id: string) => ["posts", "detail", id] as const,
     similar: (id: string) => ["posts", "similar", id] as const,
   },
   stories: {
     list: (userUuid?: string, search?: string) =>
       ["stories", "list", userUuid ?? null, search?.trim() || null] as const,
-    recent: () => ["stories", "recent"] as const,
+    popular: () => ["stories", "popular"] as const,
     detail: (storyId: string) => ["stories", "detail", storyId] as const,
     similar: (storyId: string) => ["stories", "similar", storyId] as const,
   },
