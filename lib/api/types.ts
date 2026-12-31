@@ -120,7 +120,14 @@ export interface SiteStatistics {
   total_users: number;
   total_stories: number;
   total_posts: number;
+  popular_stories?: Story[];
+  popular_posts?: PostListItem[];
 }
+
+export type SiteStatisticCountKey =
+  | "total_users"
+  | "total_stories"
+  | "total_posts";
 
 export interface AuthTokens {
   access: string;

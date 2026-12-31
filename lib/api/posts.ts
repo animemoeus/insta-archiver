@@ -1,4 +1,4 @@
-import { buildApiUrl, fetchJson, type FetchJsonInit } from "./client";
+import { buildApiUrl, fetchJson } from "./client";
 import type { Paginated, Post, PostListItem } from "./types";
 
 export function getPosts(
@@ -6,8 +6,7 @@ export function getPosts(
   userUuid?: string,
   search?: string,
   pageSize = 60,
-  ordering?: string,
-  init?: FetchJsonInit
+  ordering?: string
 ) {
   const url =
     cursorUrl ??
@@ -17,7 +16,7 @@ export function getPosts(
       search: search || undefined,
       ordering: ordering || undefined,
     });
-  return fetchJson<Paginated<PostListItem>>(url, { auth: false, ...init });
+  return fetchJson<Paginated<PostListItem>>(url, { auth: false });
 }
 
 export function getPost(id: string) {

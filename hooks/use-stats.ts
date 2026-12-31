@@ -5,6 +5,8 @@ import { queryKeys } from "@/lib/query-keys";
 export function useStatistics() {
   return useQuery({
     queryKey: queryKeys.stats,
-    queryFn: getStatistics,
+    queryFn: () => getStatistics(),
+    staleTime: 5 * 60_000,
+    refetchOnWindowFocus: false,
   });
 }

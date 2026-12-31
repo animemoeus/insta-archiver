@@ -1,13 +1,11 @@
-import { buildApiUrl, fetchJson, type FetchJsonInit } from "./client";
+import { buildApiUrl, fetchJson } from "./client";
 import type { Paginated, Story } from "./types";
 
 export function getStories(
   cursorUrl?: string | null,
   userUuid?: string,
   search?: string,
-  pageSize = 60,
-  ordering?: string,
-  init?: FetchJsonInit
+  pageSize = 60
 ) {
   const url =
     cursorUrl ??
@@ -15,9 +13,8 @@ export function getStories(
       page_size: String(pageSize),
       user: userUuid,
       search: search || undefined,
-      ordering: ordering || undefined,
     });
-  return fetchJson<Paginated<Story>>(url, { auth: false, ...init });
+  return fetchJson<Paginated<Story>>(url);
 }
 
 export function getStory(storyId: string) {

@@ -13,15 +13,9 @@ import {
   CirclesFour,
   UsersThree,
 } from "@phosphor-icons/react/ssr";
-import { getPosts } from "@/lib/api/posts";
 import { getStatistics } from "@/lib/api/stats";
-import { getStories } from "@/lib/api/stories";
 import { CHROME_EXTENSION_URL } from "@/lib/extension";
-import {
-  POPULAR_HOME_LIMIT,
-  POPULAR_ORDERING,
-  queryKeys,
-} from "@/lib/query-keys";
+import { queryKeys } from "@/lib/query-keys";
 import {
   HomeSearchForm,
   HomeStatsErrorNotice,
@@ -63,42 +57,14 @@ const SECTIONS = [
 export default async function Home() {
   const queryClient = new QueryClient();
 
-  await Promise.allSettled([
-    queryClient.prefetchQuery({
+  try {
+    await queryClient.fetchQuery({
       queryKey: queryKeys.stats,
-      queryFn: async () => {
-        const stats = await getStatistics();
-        if (!stats) {
-          throw new Error("Statistics unavailable");
-        }
-        return stats;
-      },
-    }),
-    queryClient.prefetchQuery({
-      queryKey: queryKeys.stories.popular(),
-      queryFn: () =>
-        getStories(
-          undefined,
-          undefined,
-          undefined,
-          POPULAR_HOME_LIMIT,
-          POPULAR_ORDERING,
-          { next: { revalidate: 300 } }
-        ),
-    }),
-    queryClient.prefetchQuery({
-      queryKey: queryKeys.posts.popular(),
-      queryFn: () =>
-        getPosts(
-          undefined,
-          undefined,
-          undefined,
-          POPULAR_HOME_LIMIT,
-          POPULAR_ORDERING,
-          { next: { revalidate: 300 } }
-        ),
-    }),
-  ]);
+      queryFn: () => getStatistics({ next: { revalidate: 60 } }),
+    });
+  } catch (error) {
+    console.error("[ssr] Statistics prefetch failed for /:", error);
+  }
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>

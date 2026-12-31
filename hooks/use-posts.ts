@@ -1,10 +1,6 @@
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { getPost, getPosts, getSimilarPosts } from "@/lib/api/posts";
-import {
-  POPULAR_HOME_LIMIT,
-  POPULAR_ORDERING,
-  queryKeys,
-} from "@/lib/query-keys";
+import { queryKeys } from "@/lib/query-keys";
 
 const INFINITE_LIST_STALE_TIME = 5 * 60_000;
 const INFINITE_LIST_GC_TIME = 15 * 60_000;
@@ -22,22 +18,6 @@ export function useInfinitePosts(
     getNextPageParam: (lastPage) => lastPage.next,
     staleTime: INFINITE_LIST_STALE_TIME,
     gcTime: INFINITE_LIST_GC_TIME,
-    refetchOnWindowFocus: false,
-  });
-}
-
-export function usePopularPosts() {
-  return useQuery({
-    queryKey: queryKeys.posts.popular(),
-    queryFn: () =>
-      getPosts(
-        undefined,
-        undefined,
-        undefined,
-        POPULAR_HOME_LIMIT,
-        POPULAR_ORDERING
-      ),
-    staleTime: INFINITE_LIST_STALE_TIME,
     refetchOnWindowFocus: false,
   });
 }

@@ -5,15 +5,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, GridFour } from "@phosphor-icons/react";
 import { useStatistics } from "@/hooks/use-stats";
-import { usePopularPosts } from "@/hooks/use-posts";
-import { usePopularStories } from "@/hooks/use-stories";
-import { POPULAR_HOME_LIMIT } from "@/lib/query-keys";
-import type { PostListItem, SiteStatistics } from "@/lib/api/types";
+import type { PostListItem, SiteStatisticCountKey } from "@/lib/api/types";
 import { formatCount } from "@/lib/format";
 import { getPostAspectRatio, PostCard } from "@/components/posts/post-card";
 import { InfiniteGrid } from "@/components/ui/infinite-grid";
 import { StoryCard } from "@/components/stories/story-card";
-import { ErrorState } from "@/components/ui/error-state";
 import { SearchInput } from "@/components/ui/search-input";
 import { CardSkeletonGrid, Skeleton } from "@/components/ui/skeleton";
 import { COLUMNS_2_3_4_5 } from "@/components/ui/grid-columns";
@@ -58,14 +54,14 @@ export function HomeSearchForm() {
   );
 }
 
-export function StatCount({ statKey }: { statKey: keyof SiteStatistics }) {
-  const { data, isLoading, isError } = useStatistics();
+export function StatCount({ statKey }: { statKey: SiteStatisticCountKey }) {
+  const { data, isLoading } = useStatistics();
 
   if (isLoading) {
     return <Skeleton className="h-7 w-14 sm:h-8" />;
   }
 
-  if (isError || !data) {
+  if (!data) {
     return (
       <p
         className="text-xl font-semibold tabular-nums text-muted-foreground sm:text-2xl"
@@ -88,15 +84,17 @@ export function StatCount({ statKey }: { statKey: keyof SiteStatistics }) {
 }
 
 export function HomeStatsErrorNotice() {
-  const { isError, refetch } = useStatistics();
-  if (!isError) return null;
+  const { data, isError, refetch } = useStatistics();
+  if (!isError || data) return null;
 
   return (
     <div
       role="alert"
       className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-dashed border-border bg-card px-4 py-2.5 text-sm"
     >
-      <p className="text-muted-foreground">Couldn&apos;t load archive totals.</p>
+      <p className="text-muted-foreground">
+        Couldn&apos;t load archive totals and popular content.
+      </p>
       <button
         type="button"
         onClick={() => void refetch()}
@@ -112,9 +110,6 @@ function PopularSection({
   title,
   href,
   isLoading,
-  isError,
-  errorMessage,
-  onRetry,
   skeletonAspectClass,
   masonry = false,
   children,
@@ -122,9 +117,6 @@ function PopularSection({
   title: string;
   href: string;
   isLoading: boolean;
-  isError: boolean;
-  errorMessage: string;
-  onRetry: () => void;
   skeletonAspectClass: string;
   /** Children lay themselves out (e.g. a masonry InfiniteGrid). */
   masonry?: boolean;
@@ -150,10 +142,6 @@ function PopularSection({
             showFooter={false}
           />
         </div>
-      ) : isError ? (
-        <div className="mt-6">
-          <ErrorState message={errorMessage} onRetry={onRetry} />
-        </div>
       ) : masonry ? (
         <div className="mt-6">{children}</div>
       ) : (
@@ -166,19 +154,18 @@ function PopularSection({
 }
 
 export function PopularStories() {
-  const { data, isLoading, isError, refetch } = usePopularStories();
-  const stories = data?.results.slice(0, POPULAR_HOME_LIMIT) ?? [];
+  const { data, isLoading } = useStatistics();
+  const stories = Array.isArray(data?.popular_stories)
+    ? data.popular_stories
+    : [];
 
-  if (!isLoading && !isError && stories.length === 0) return null;
+  if (!isLoading && stories.length === 0) return null;
 
   return (
     <PopularSection
       title="Popular stories"
       href="/stories"
       isLoading={isLoading}
-      isError={isError}
-      errorMessage="Couldn't load popular stories."
-      onRetry={() => void refetch()}
       skeletonAspectClass="aspect-[9/16]"
     >
       {stories.map((story) => (
@@ -189,19 +176,16 @@ export function PopularStories() {
 }
 
 export function PopularPosts() {
-  const { data, isLoading, isError, refetch } = usePopularPosts();
-  const posts = data?.results.slice(0, POPULAR_HOME_LIMIT) ?? [];
+  const { data, isLoading } = useStatistics();
+  const posts = Array.isArray(data?.popular_posts) ? data.popular_posts : [];
 
-  if (!isLoading && !isError && posts.length === 0) return null;
+  if (!isLoading && posts.length === 0) return null;
 
   return (
     <PopularSection
       title="Popular posts"
       href="/posts"
       isLoading={isLoading}
-      isError={isError}
-      errorMessage="Couldn't load popular posts."
-      onRetry={() => void refetch()}
       skeletonAspectClass="aspect-square"
       masonry
     >
