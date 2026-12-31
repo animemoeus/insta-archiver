@@ -4,7 +4,6 @@ import { queryKeys } from "@/lib/query-keys";
 
 const INFINITE_LIST_STALE_TIME = 5 * 60_000;
 const INFINITE_LIST_GC_TIME = 15 * 60_000;
-const RECENT_HOME_LIMIT = 20;
 
 export function useInfinitePosts(
   userUuid?: string,
@@ -19,15 +18,6 @@ export function useInfinitePosts(
     getNextPageParam: (lastPage) => lastPage.next,
     staleTime: INFINITE_LIST_STALE_TIME,
     gcTime: INFINITE_LIST_GC_TIME,
-    refetchOnWindowFocus: false,
-  });
-}
-
-export function useRecentPosts() {
-  return useQuery({
-    queryKey: queryKeys.posts.recent(),
-    queryFn: () => getPosts(undefined, undefined, undefined, RECENT_HOME_LIMIT),
-    staleTime: INFINITE_LIST_STALE_TIME,
     refetchOnWindowFocus: false,
   });
 }

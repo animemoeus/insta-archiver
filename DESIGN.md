@@ -185,7 +185,7 @@ A neutral zinc palette with one indigo accent, mirrored in a light and a dark th
 
 ### Hierarchy
 - **Display** (600, 1.875rem on mobile to 2.25rem from `sm`, tight tracking): the home page headline only.
-- **Headline** (600, 1.5rem): section titles like "Recently archived stories", and the archive totals on home cards.
+- **Headline** (600, 1.5rem): section titles like "Popular stories", and the archive totals on home cards.
 - **Title** (600, 1.25rem): the username on a profile page. Section card labels use 1.125rem at the same weight.
 - **Body** (400, 0.875rem): the default for nearly all UI text: descriptions, nav, inputs, menu items, bios, history rows.
 - **Body Lead** (400, 1rem, line height 1.75): introductory paragraphs under a page headline. Keep these to about 65ch (`max-w-2xl` centered).
@@ -200,9 +200,9 @@ A neutral zinc palette with one indigo accent, mirrored in a light and a dark th
 
 Content sits in one centered column capped at 72rem (`max-w-6xl`) with 16px side padding, widening to 24px from the `sm` breakpoint. The header uses the same container so the logo and page content share a left edge. Focused pages use narrower columns: 56rem (`max-w-4xl`) for post detail and desktop story detail (`max-w-md md:max-w-4xl`), 48rem (`max-w-3xl`) for profile history, and 28rem (`max-w-md`) for the home search bar, mobile story detail, branded 404 card, and add-user dialog.
 
-On the home page, a centered profile lookup bar (`max-w-md` `SearchInput` paired with a 44px `"Find user"` submit button, stacked on mobile and inline from `sm`) sits directly below the lead copy. Below it, the three section cards switch to three compact columns from 360px (`min-[360px]:grid-cols-3`) so recent stories start above the fold.
+On the home page, a centered profile lookup bar (`max-w-md` `SearchInput` paired with a 44px `"Find user"` submit button, stacked on mobile and inline from `sm`) sits directly below the lead copy. Below it, the three section cards switch to three compact columns from 360px (`min-[360px]:grid-cols-3`) so popular stories start above the fold.
 
-Media grids are the main layout primitive. They use a 16px gap and step up by breakpoint: two columns on mobile, then three, four and five at `sm` (640px), `md` (768px) and `lg` (1024px) (`COLUMNS_2_3_4_5` on home recent media, `/posts`, `/stories`, and user detail posts). The users grid stops at four columns (`COLUMNS_2_3_4`), and user detail stories start at three columns on mobile (`COLUMNS_3_4_5`). Grids are virtualized and infinite-scrolling, so column counts are defined once in `components/ui/grid-columns.ts` and shared by the grid and its skeletons.
+Media grids are the main layout primitive. They use a 16px gap and step up by breakpoint: two columns on mobile, then three, four and five at `sm` (640px), `md` (768px) and `lg` (1024px) (`COLUMNS_2_3_4_5` on home popular media, `/posts`, `/stories`, and user detail posts). The users grid stops at four columns (`COLUMNS_2_3_4`), and user detail stories start at three columns on mobile (`COLUMNS_3_4_5`). Grids are virtualized and infinite-scrolling, so column counts are defined once in `components/ui/grid-columns.ts` and shared by the grid and its skeletons.
 
 Loading skeletons match both aspect ratio and card structure: `UserCardSkeleton` mirrors the centered avatar and three text lines on `/users`, story grids show `9:16` footerless tiles, post grids show `1:1` footerless tiles, and detail skeletons preserve the hero `<ViewTransition>` target when a thumbnail is cached.
 

@@ -13,20 +13,18 @@ import {
   CirclesFour,
   UsersThree,
 } from "@phosphor-icons/react/ssr";
-import { getPosts } from "@/lib/api/posts";
 import { getStatistics } from "@/lib/api/stats";
-import { getStories } from "@/lib/api/stories";
 import { CHROME_EXTENSION_URL } from "@/lib/extension";
 import { queryKeys } from "@/lib/query-keys";
 import {
   HomeSearchForm,
   HomeStatsErrorNotice,
-  RecentPosts,
-  RecentStories,
+  PopularPosts,
+  PopularStories,
   StatCount,
 } from "./home-sections";
 
-export const revalidate = 60;
+export const revalidate = 0;
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -59,26 +57,14 @@ const SECTIONS = [
 export default async function Home() {
   const queryClient = new QueryClient();
 
-  await Promise.allSettled([
-    queryClient.prefetchQuery({
+  try {
+    await queryClient.fetchQuery({
       queryKey: queryKeys.stats,
-      queryFn: async () => {
-        const stats = await getStatistics();
-        if (!stats) {
-          throw new Error("Statistics unavailable");
-        }
-        return stats;
-      },
-    }),
-    queryClient.prefetchQuery({
-      queryKey: queryKeys.stories.recent(),
-      queryFn: () => getStories(undefined, undefined, undefined, 20),
-    }),
-    queryClient.prefetchQuery({
-      queryKey: queryKeys.posts.recent(),
-      queryFn: () => getPosts(undefined, undefined, undefined, 20),
-    }),
-  ]);
+      queryFn: () => getStatistics({ next: { revalidate: 60 } }),
+    });
+  } catch (error) {
+    console.error("[ssr] Statistics prefetch failed for /:", error);
+  }
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
@@ -89,8 +75,8 @@ export default async function Home() {
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-muted-foreground">
             Instarchiver keeps a searchable record of archived Instagram users,
-            their stories, and their posts. Look up a profile or explore recent
-            additions below.
+            their stories, and their posts. Look up a profile or browse popular
+            stories and posts below.
           </p>
           <HomeSearchForm />
         </div>
@@ -129,7 +115,7 @@ export default async function Home() {
           </a>
         </section>
 
-        {/* Phones >= 360px get three compact tiles so recent media starts above the fold. */}
+        {/* Phones >= 360px get three compact tiles so popular media starts above the fold. */}
         <div className="mt-10 grid grid-cols-1 gap-3 min-[360px]:grid-cols-3 sm:mt-12 sm:gap-4">
           {SECTIONS.map(({ href, label, description, icon: Icon, statKey }) => (
             <Link
@@ -161,8 +147,8 @@ export default async function Home() {
         </div>
         <HomeStatsErrorNotice />
 
-        <RecentStories />
-        <RecentPosts />
+        <PopularStories />
+        <PopularPosts />
 
         <section
           aria-label="About the archive"

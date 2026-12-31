@@ -1,13 +1,9 @@
-import { buildApiUrl, fetchJson } from "./client";
+import { buildApiUrl, fetchJson, type FetchJsonInit } from "./client";
 import type { SiteStatistics } from "./types";
 
-export async function getStatistics(): Promise<SiteStatistics | null> {
-  try {
-    return await fetchJson<SiteStatistics>(
-      buildApiUrl("/instagram/statistic/"),
-      { cache: "no-store" }
-    );
-  } catch {
-    return null;
-  }
+export function getStatistics(init?: FetchJsonInit): Promise<SiteStatistics> {
+  return fetchJson<SiteStatistics>(buildApiUrl("/instagram/statistic/"), {
+    auth: false,
+    ...init,
+  });
 }
